@@ -26,16 +26,16 @@ void time_libera(Time* time);
 // --- Funções de Acesso e Cálculo ---
 
 // Calcula os pontos ganhos (PG) do time (3*V + E)
-int time_get_pontos(const Time* time);
+int time_obter_pontos(const Time* time);
 
 // Calcula o saldo de gols (S) do time (GM - GS)
-int time_get_saldo(const Time* time);
+int time_obter_saldo(const Time* time);
 
 // Retorna o nome do time
-const char* time_get_nome(const Time* time);
+const char* time_obter_nome(const Time* time);
 
 // Retorna o ID do time
-int time_get_id(const Time* time);
+int time_obter_id(const Time* time);
 
 // --- Funções de Manipulação ---
 

@@ -43,25 +43,25 @@ void time_libera(Time* time) {
 // --------------------------------------------------------------------------
 
 // Calcula os pontos ganhos (PG) de um time (3*V + E).
-int time_get_pontos(const Time* time) {
+int time_obter_pontos(const Time* time) {
     if (time == NULL) return 0;
     return (3 * time->vitorias) + time->empates;
 }
 
-// Calcula o saldo de gols (SG) de um time (GM - GS).
-int time_get_saldo(const Time* time) {
+// Calcula o saldo de gols (S) de um time (GM - GS).
+int time_obter_saldo(const Time* time) {
     if (time == NULL) return 0;
     return time->gols_marcados - time->gols_sofridos;
 }
 
 // Retorna o nome do time.
-const char* time_get_nome(const Time* time) {
+const char* time_obter_nome(const Time* time) {
     if (time == NULL) return "N/A";
     return time->nome;
 }
 
 // Retorna o ID do time.
-int time_get_id(const Time* time) {
+int time_obter_id(const Time* time) {
     return (time != NULL) ? time->id : -1;
 }
 
@@ -109,8 +109,8 @@ void time_imprimir(const Time* time) {
            time->derrotas,
            time->gols_marcados,
            time->gols_sofridos,
-           time_get_saldo(time),  
-           time_get_pontos(time) 
+           time_obter_saldo(time), 
+           time_obter_pontos(time) 
            );
 }
 

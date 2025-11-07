@@ -11,10 +11,10 @@ typedef struct bdtimes BDTimes;
 // --- Funções de Gerenciamento do BD ---
 
 // Cria e inicializa o gerenciador de times
-BDTimes* bd_times_create();
+BDTimes* bd_times_cria();
 
 // Destroi o banco de dados e libera a memória de todos os times
-void bd_times_free(BDTimes *bd);
+void bd_times_libera(BDTimes *bd);
 
 // Carrega os dados dos times a partir do arquivo CSV
 int bd_times_carrega_arquivo(BDTimes *bd, const char *nome_arquivo);

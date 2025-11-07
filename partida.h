@@ -27,19 +27,19 @@ void partida_libera(Partida* partida);
 // --- Funções de Acesso (Getters) ---
 
 // Retorna o ID da partida
-int partida_get_id(const Partida* p);
+int partida_obter_id(const Partida* p);
 
 // Retorna o ID do Time Mandante (Time1)
-int partida_get_time1_id(const Partida* p);
+int partida_obter_time1_id(const Partida* p);
 
 // Retorna o ID do Time Visitante (Time2)
-int partida_get_time2_id(const Partida* p);
+int partida_obter_time2_id(const Partida* p);
 
 // Retorna os gols marcados pelo Time Mandante
-int partida_get_gols_time1(const Partida* p);
+int partida_obter_gols_time1(const Partida* p);
 
 // Retorna os gols marcados pelo Time Visitante
-int partida_get_gols_time2(const Partida* p);
+int partida_obter_gols_time2(const Partida* p);
 
 // --- Funções Auxiliares (Para a Consulta 2) ---
 

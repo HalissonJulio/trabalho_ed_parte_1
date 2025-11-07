@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include <string.h> // Para sprintf
+#include <string.h> 
 #include "partida.h"
 #include "bdtimes.h" // Necessário para imprimir os nomes
 
@@ -31,31 +31,31 @@ void partida_libera(Partida* partida) {
 }
 
 // --------------------------------------------------------------------------
-// Funções de Acesso (Getters) (Implementação)
+// Funções de Acesso (Implementação)
 // --------------------------------------------------------------------------
 
 // Retorna o ID da partida
-int partida_get_id(const Partida* p) { 
+int partida_obter_id(const Partida* p) { 
     return (p != NULL) ? p->id : -1; 
 }
 
 // Retorna o ID do Time Mandante (Time1)
-int partida_get_time1_id(const Partida* p) { 
+int partida_obter_time1_id(const Partida* p) { 
     return (p != NULL) ? p->time1_id : -1; 
 }
 
 // Retorna o ID do Time Visitante (Time2)
-int partida_get_time2_id(const Partida* p) { 
+int partida_obter_time2_id(const Partida* p) { 
     return (p != NULL) ? p->time2_id : -1; 
 }
 
 // Retorna os gols marcados pelo Time Mandante
-int partida_get_gols_time1(const Partida* p) { 
+int partida_obter_gols_time1(const Partida* p) { 
     return (p != NULL) ? p->gols_time1 : -1; 
 }
 
 // Retorna os gols marcados pelo Time Visitante
-int partida_get_gols_time2(const Partida* p) { 
+int partida_obter_gols_time2(const Partida* p) { 
     return (p != NULL) ? p->gols_time2 : -1; 
 }
 
@@ -74,17 +74,17 @@ void partida_imprimir_cabecalho() {
 void partida_imprimir(const Partida* p, const BDTimes* bd_times) {
     if (p == NULL || bd_times == NULL) return;
 
-    // Busca os nomes dos times usando o BDTimes
-    Time* t1 = bd_times_busca_por_id((BDTimes*)bd_times, p->time1_id);
-    Time* t2 = bd_times_busca_por_id((BDTimes*)bd_times, p->time2_id);
+    // Busca os nomes dos times usando as funções de acesso traduzidas
+    Time* t1 = bd_times_busca_por_id((BDTimes*)bd_times, partida_obter_time1_id(p));
+    Time* t2 = bd_times_busca_por_id((BDTimes*)bd_times, partida_obter_time2_id(p));
 
-    // Obtém os nomes (ou "N/A" se algo der errado)
-    const char* nome1 = (t1 != NULL) ? time_get_nome(t1) : "N/A";
-    const char* nome2 = (t2 != NULL) ? time_get_nome(t2) : "N/A";
+    // Obtém os nomes (assumindo que o getter do Time foi traduzido para time_obter_nome)
+    const char* nome1 = (t1 != NULL) ? time_obter_nome(t1) : "N/A";
+    const char* nome2 = (t2 != NULL) ? time_obter_nome(t2) : "N/A";
 
     // Formata a string do placar
     char placar[10]; // "G1 x G2"
-    sprintf(placar, "%d x %d", p->gols_time1, p->gols_time2);
+    sprintf(placar, "%d x %d", partida_obter_gols_time1(p), partida_obter_gols_time2(p));
 
     // Imprime formatado
     printf("%-3d %-12s %-5s %-12s\n",

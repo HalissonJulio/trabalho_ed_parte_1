@@ -20,7 +20,7 @@ struct bdpartidas {
 // ========================================================================
 
 // Cria e aloca memória para o gerenciador de partidas
-BDPartidas* bd_partidas_create() {
+BDPartidas* bd_partidas_cria() {
     BDPartidas *bd = (BDPartidas*) malloc(sizeof(BDPartidas));
     if (bd == NULL) {
         perror("[Sistema]\nErro: Nao foi possivel alocar memoria para o BDPartidas.");
@@ -35,7 +35,7 @@ BDPartidas* bd_partidas_create() {
 }
 
 // Libera a memória do gerenciador de partidas e todas as partidas contidas
-void bd_partidas_free(BDPartidas *bd) {
+void bd_partidas_libera(BDPartidas *bd) {
     if (bd == NULL) return;
 
     for (int i = 0; i < MAX_PARTIDAS; i++) {
@@ -46,11 +46,11 @@ void bd_partidas_free(BDPartidas *bd) {
     free(bd);
 }
 
-// Função auxiliar para inserir uma partida no vetor (estilo bd_paciente_inserir)
+// Função auxiliar para inserir uma partida no vetor
 static int bd_partidas_inserir(BDPartidas *bd, Partida *p) {
     if (bd == NULL || p == NULL) return 0;
     
-    int id = partida_get_id(p); 
+    int id = partida_obter_id(p); // Usando a função traduzida
     
     if (id >= 0 && id < MAX_PARTIDAS) {
         if (bd->partidas[id] != NULL) {
@@ -60,13 +60,12 @@ static int bd_partidas_inserir(BDPartidas *bd, Partida *p) {
         bd->total_partidas++; 
         return 1;
     } else {
-        // Aviso de ID inválido removido, conforme solicitado.
-        return 0;
+        return 0; // ID inválido, falha silenciosa
     }
 }
 
-// Função auxiliar para parsear a linha (estilo parsear_linha_csv)
-static int parsear_linha_partida_csv(char *linha, int *id, int *time1, int *time2, int *gols1, int *gols2) {
+// Função auxiliar para analisar (parse) a linha CSV da partida
+static int analisar_linha_partida_csv(char *linha, int *id, int *time1, int *time2, int *gols1, int *gols2) {
     char *token;
     int campo = 0;
 
@@ -101,13 +100,13 @@ static int parsear_linha_partida_csv(char *linha, int *id, int *time1, int *time
     return campo == 5; 
 }
 
-// Carrega o arquivo de partidas (estilo bd_paciente_carregar_arquivo)
+// Carrega o arquivo de partidas
 int bd_partidas_carrega_arquivo(BDPartidas *bd, BDTimes *bd_times, const char *nome_arquivo) {
     if (bd == NULL || bd_times == NULL) return 0;
 
     FILE *arquivo = fopen(nome_arquivo, "r");
     if (arquivo == NULL) {
-        perror("[Sistema]\nErro: Nao foi possivel abrir o arquivo de partidas");
+        // Erro silencioso, conforme solicitado
         return 0;
     }
 
@@ -132,11 +131,10 @@ int bd_partidas_carrega_arquivo(BDPartidas *bd, BDTimes *bd_times, const char *n
         Partida *nova_partida = NULL;
         int id, t1_id, t2_id, g1, g2;
         
-        if (parsear_linha_partida_csv(linha_copia, &id, &t1_id, &t2_id, &g1, &g2)) {
+        if (analisar_linha_partida_csv(linha_copia, &id, &t1_id, &t2_id, &g1, &g2)) {
             
             nova_partida = partida_cria(id, t1_id, t2_id, g1, g2);
             if (nova_partida == NULL) {
-                // Não imprimimos mais avisos aqui
                 continue;
             }
 
@@ -150,15 +148,10 @@ int bd_partidas_carrega_arquivo(BDPartidas *bd, BDTimes *bd_times, const char *n
                 if (time1 && time2) {
                     time_registra_partida(time1, g1, g2);
                     time_registra_partida(time2, g2, g1);
-                } else {
-                    // Aviso removido
-                }
+                } 
             } else {
-                // Se falhou na inserção (ID inválido), libera a partida criada
                 partida_libera(nova_partida);
             }
-        } else {
-            // Aviso removido
         }
     }
 
@@ -174,7 +167,7 @@ int bd_partidas_carrega_arquivo(BDPartidas *bd, BDTimes *bd_times, const char *n
 void bd_partidas_consulta_por_time(const BDPartidas *bd, const BDTimes *bd_times, const char *prefixo, int modo) {
     if (bd == NULL || bd_times == NULL || prefixo == NULL) return;
 
-    printf("Buscando partidas (Modo: %d, Prefixo: '%s')...\n", modo, prefixo);
+    printf("[Sistema]\nBuscando partidas (Modo: %d, Prefixo: '%s')...\n", modo, prefixo);
 
     int contador = 0;
     int primeira_impressao = 1;
@@ -183,8 +176,8 @@ void bd_partidas_consulta_por_time(const BDPartidas *bd, const BDTimes *bd_times
         Partida* p = bd->partidas[i];
         if (p == NULL) continue; 
 
-        Time* t1 = bd_times_busca_por_id((BDTimes*)bd_times, partida_get_time1_id(p));
-        Time* t2 = bd_times_busca_por_id((BDTimes*)bd_times, partida_get_time2_id(p));
+        Time* t1 = bd_times_busca_por_id((BDTimes*)bd_times, partida_obter_time1_id(p));
+        Time* t2 = bd_times_busca_por_id((BDTimes*)bd_times, partida_obter_time2_id(p));
 
         if (t1 == NULL || t2 == NULL) continue; 
 

@@ -10,10 +10,10 @@
 typedef struct bdpartidas BDPartidas;
 
 // Cria e aloca memória para o gerenciador de partidas
-BDPartidas* bd_partidas_create();
+BDPartidas* bd_partidas_cria();
 
 // Libera a memória do gerenciador de partidas e todas as partidas contidas
-void bd_partidas_free(BDPartidas *bd);
+void bd_partidas_libera(BDPartidas *bd);
 
 // Carrega o arquivo CSV de partidas e atualiza as estatísticas dos times
 int bd_partidas_carrega_arquivo(BDPartidas *bd, BDTimes *bd_times, const char *nome_arquivo);

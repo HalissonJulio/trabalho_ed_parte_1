@@ -18,7 +18,7 @@ struct bdtimes {
 // ========================================================================
 
 // Cria e inicializa o gerenciador de times.
-BDTimes* bd_times_create() {
+BDTimes* bd_times_cria() {
     BDTimes *bd = (BDTimes*) malloc(sizeof(BDTimes));
     if (bd == NULL) {
         perror("[Sistema]\nErro ao alocar BDTimes");
@@ -33,7 +33,7 @@ BDTimes* bd_times_create() {
 }
 
 // Destroi o banco de dados e libera a memória de todos os times.
-void bd_times_free(BDTimes *bd) {
+void bd_times_libera(BDTimes *bd) {
     if (bd == NULL) return;
     for (int i = 0; i < MAX_TIMES; i++) {
         if (bd->times[i] != NULL) {
@@ -43,8 +43,8 @@ void bd_times_free(BDTimes *bd) {
     free(bd);
 }
 
-// Função auxiliar para fazer o parsing da linha CSV do time (estilo strtok).
-static int parsear_linha_time_csv(char *linha, int *id, char *nome_buffer) {
+// Função auxiliar para analisar (parse) a linha CSV do time.
+static int analisar_linha_time_csv(char *linha, int *id, char *nome_buffer) {
     char *token;
     int campo = 0;
 
@@ -73,7 +73,7 @@ int bd_times_carrega_arquivo(BDTimes *bd, const char *nome_arquivo) {
 
     FILE *arquivo = fopen(nome_arquivo, "r");
     if (arquivo == NULL) {
-        perror("[Sistema]\nErro ao abrir o arquivo de times");
+        // Erro silencioso
         return -1;
     }
 
@@ -93,7 +93,7 @@ int bd_times_carrega_arquivo(BDTimes *bd, const char *nome_arquivo) {
         int id;
         char nome_buffer[50];
         
-        if (parsear_linha_time_csv(linha_copia, &id, nome_buffer)) {
+        if (analisar_linha_time_csv(linha_copia, &id, nome_buffer)) {
             if (id >= 0 && id < MAX_TIMES) {
                 if (bd->times[id] != NULL) {
                     time_libera(bd->times[id]); // Libera se já existir
@@ -105,7 +105,7 @@ int bd_times_carrega_arquivo(BDTimes *bd, const char *nome_arquivo) {
                     contador++;
                 }
             } else {
-                fprintf(stderr, "[Sistema]\nAviso: ID de time invalido '%d' no arquivo.\n", id);
+                // Aviso silencioso de ID inválido
             }
         }
     }
@@ -166,7 +166,7 @@ void bd_times_consulta_por_prefixo(const BDTimes *bd, const char *prefixo) {
     }
 
     if (contador == 0) {
-        printf("Nenhum time encontrado com o nome que começa com '%s'.n", prefixo);
+        printf("Nenhum time encontrado com o nome que começa com '%s'.\n", prefixo);
     } else {
         printf("------------------------------------------------------------------------\n");
         printf("\n%d time(s) encontrado(s).\n", contador);

@@ -62,14 +62,14 @@ void executar_consulta_partida(BDPartidas *bd_partidas, BDTimes *bd_times) {
     char prefixo[MAX_INPUT];
     int modo;
 
-    while (1) { 
+    while (1) { // Loop do sub-menu
         exibir_menu_consulta_partida();
         
         ler_linha_stdin(opcao_str, MAX_INPUT);
         char opcao_char = opcao_str[0]; 
 
         if (opcao_char == '4') {
-            return; 
+            return; // Retorna ao menu principal
         }
 
         if (opcao_char < '1' || opcao_char > '3' || opcao_str[1] != '\0') {
@@ -100,32 +100,20 @@ void executar_imprimir_tabela(BDTimes *bd_times) {
 // Função Principal
 int main() {
     // Inicializa os TADs
-    BDTimes *bd_times = bd_times_create();
-    BDPartidas *bd_partidas = bd_partidas_create();
+    BDTimes *bd_times = bd_times_cria();
+    BDPartidas *bd_partidas = bd_partidas_cria();
     
     if (!bd_times || !bd_partidas) {
         fprintf(stderr, "[Sistema]\nErro critico: Nao foi possivel inicializar o sistema.\n");
-        bd_times_free(bd_times);
-        bd_partidas_free(bd_partidas);
+        bd_times_libera(bd_times);
+        bd_partidas_libera(bd_partidas);
         return 1;
     }
 
     // Carrega os dados dos arquivos CSV
-    printf("[Sistema]\nCarregando times de '%s'...\n", ARQUIVO_TIMES);
-    int times_carregados = bd_times_carrega_arquivo(bd_times, ARQUIVO_TIMES);
-    if (times_carregados > 0) {
-        printf("[Sistema]\n%d times carregados com sucesso.\n", times_carregados);
-    } else {
-        printf("[Sistema]\nAviso: Nao foi possivel carregar times ou o arquivo esta vazio.\n");
-    }
-    
-    printf("[Sistema]\nCarregando partidas de '%s'...\n", ARQUIVO_PARTIDAS);
-    int partidas_carregadas = bd_partidas_carrega_arquivo(bd_partidas, bd_times, ARQUIVO_PARTIDAS);
-    if (partidas_carregadas >= 0) {
-        printf("[Sistema]\n%d partidas carregadas e processadas com sucesso.\n", partidas_carregadas);
-    } else {
-        fprintf(stderr, "[Sistema]\nErro ao carregar partidas.\n");
-    }
+    // As mensagens de sucesso/erro de carregamento são tratadas dentro das funções de TAD
+    bd_times_carrega_arquivo(bd_times, ARQUIVO_TIMES);
+    bd_partidas_carrega_arquivo(bd_partidas, bd_times, ARQUIVO_PARTIDAS);
 
     char opcao_str[MAX_INPUT]; 
     char dummy_buffer[MAX_INPUT]; 
@@ -166,9 +154,9 @@ int main() {
             case 'Q':
             case 'q':
                 printf("[Sistema]\nEncerrando o sistema. Adeus!\n");
-                bd_times_free(bd_times);
-                bd_partidas_free(bd_partidas);
-                return 0; 
+                bd_times_libera(bd_times);
+                bd_partidas_libera(bd_partidas);
+                return 0; // Encerra o programa
 
             default:
                 printf("[Sistema]\nOpcao invalida! Tente novamente.\n");
@@ -180,8 +168,8 @@ int main() {
         ler_linha_stdin(dummy_buffer, MAX_INPUT); 
     }
 
-    // Limpeza final (embora o loop while(1) impeça de chegar aqui)
-    bd_times_free(bd_times);
-    bd_partidas_free(bd_partidas);
+    // Limpeza final
+    bd_times_libera(bd_times);
+    bd_partidas_libera(bd_partidas);
     return 0;
 }
